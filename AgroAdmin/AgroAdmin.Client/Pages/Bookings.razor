@@ -9,10 +9,13 @@
 <PageTitle>Бронирования</PageTitle>
 
 <div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1>Учёт заездов</h1>
+    <div class="page-header">
+        <div>
+            <h1 class="page-title"><i class="bi bi-journal-check"></i> Учёт заездов</h1>
+            <p class="page-subtitle">Все бронирования усадьбы в одном месте</p>
+        </div>
         <button class="btn btn-primary" @onclick='() => Nav.NavigateTo("/bookings/create")'>
-            Новая бронь
+            <i class="bi bi-plus-lg me-1"></i> Новая бронь
         </button>
     </div>
 

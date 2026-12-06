@@ -1,36 +1,61 @@
-﻿@page "/login"
+@page "/login"
 @using AgroAdmin.Shared.Dto.Auth
 @attribute [Microsoft.AspNetCore.Authorization.AllowAnonymous]
 @inject HttpClient Http
 @inject NavigationManager Navigation
 @inject IJSRuntime Js
 
-<div class="container mt-5">
-    <div class="row justify-content-center">
-        <div class="col-md-4">
-            <div class="card shadow border-0">
-                <div class="card-header bg-primary text-white text-center py-3">
-                    <h3 class="mb-0">🔐 Вход</h3>
-                </div>
-                <div class="card-body p-4">
-                    <EditForm Model="@_loginModel" OnValidSubmit="HandleLogin">
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">Логин</label>
-                            <InputText @bind-Value="_loginModel.Username" class="form-control" />
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">Пароль</label>
-                            <InputText type="password" @bind-Value="_loginModel.Password" class="form-control" />
-                        </div>
-                        @if (!string.IsNullOrEmpty(_errorMessage))
-                        {
-                            <div class="alert alert-danger py-2 small">@_errorMessage</div>
-                        }
-                        <button type="submit" class="btn btn-primary w-100" disabled="@_isLoading">Войти</button>
-                    </EditForm>
-                </div>
+<PageTitle>Вход — AgroAdmin</PageTitle>
+
+<div class="login-shell">
+    <div class="login-card card">
+        <div class="login-brand">
+            <span class="brand-mark"><i class="bi bi-tree"></i></span>
+            <div>
+                <div class="brand-name">AgroAdmin</div>
+                <div class="brand-subtitle">Управление усадьбой</div>
             </div>
         </div>
+
+        <h1 class="login-title">С возвращением</h1>
+        <p class="login-subtitle">Войдите, чтобы открыть шахматку и бронирования.</p>
+
+        <EditForm Model="@_loginModel" OnValidSubmit="HandleLogin">
+            <div class="mb-3">
+                <label class="form-label">Логин</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-person"></i></span>
+                    <InputText @bind-Value="_loginModel.Username" class="form-control" placeholder="Ваш логин" />
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Пароль</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                    <InputText type="password" @bind-Value="_loginModel.Password" class="form-control" placeholder="Ваш пароль" />
+                </div>
+            </div>
+
+            @if (!string.IsNullOrEmpty(_errorMessage))
+            {
+                <div class="alert alert-danger py-2 small">@_errorMessage</div>
+            }
+
+            <button type="submit" class="btn btn-primary w-100" disabled="@_isLoading">
+                @if (_isLoading)
+                {
+                    <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                }
+                else
+                {
+                    <i class="bi bi-box-arrow-in-right me-2"></i>
+                }
+                Войти
+            </button>
+        </EditForm>
+
+        <div class="login-footer">© @DateTime.Now.Year AgroAdmin</div>
     </div>
 </div>
 

@@ -6,13 +6,13 @@
 <PageTitle>Health Dashboard</PageTitle>
 
 <div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1>
-            <span class="me-2">🏥</span>
-            Health Dashboard
-        </h1>
+    <div class="page-header">
+        <div>
+            <h1 class="page-title"><i class="bi bi-activity"></i> Состояние системы</h1>
+            <p class="page-subtitle">Мониторинг сервисов и инфраструктуры</p>
+        </div>
         <button class="btn btn-primary" @onclick="Refresh">
-            🔄 Обновить
+            <i class="bi bi-arrow-clockwise me-1"></i> Обновить
         </button>
     </div>
 

@@ -1,28 +1,31 @@
 ﻿@using AgroAdmin.Shared.Dto.Bookings.Responses
 
 <tr class="@GetRowClass()">
-    <td>
-        <strong>@Booking.Guest?.FullName</strong>
-        <br />
-        <small class="text-muted">@Booking.Guest?.Phone</small>
+    <td data-label="Гость">
+        <div>
+            <strong>@Booking.Guest?.FullName</strong>
+            <small class="text-muted d-block">@Booking.Guest?.Phone</small>
+        </div>
     </td>
-    <td>
-        @Booking.ArrivalDate.ToShortDateString() — @Booking.DepartureDate.ToShortDateString()
-        @if (Booking.ArrivalDate.Date == DateTime.Today)
-        {
-            <span class="badge bg-success ms-2">Сегодня</span>
-        }
-        else if (Booking.ArrivalDate.Date == DateTime.Today.AddDays(1))
-        {
-            <span class="badge bg-info ms-2">Завтра</span>
-        }
+    <td data-label="Даты">
+        <div>
+            @Booking.ArrivalDate.ToShortDateString() — @Booking.DepartureDate.ToShortDateString()
+            @if (Booking.ArrivalDate.Date == DateTime.Today)
+            {
+                <span class="badge bg-success ms-2">Сегодня</span>
+            }
+            else if (Booking.ArrivalDate.Date == DateTime.Today.AddDays(1))
+            {
+                <span class="badge bg-info ms-2">Завтра</span>
+            }
+        </div>
     </td>
-    <td>
+    <td data-label="Объект">
         <span class="badge @GetUnitBadgeClass(Booking.ReservedUnit)">
             @Booking.ReservedUnit.ToFriendlyString()
         </span>
     </td>
-    <td>
+    <td data-label="Люди">
         <div class="d-flex flex-column">
             <span class="fw-bold" style="font-size: 1.1rem;">
                 Всего: @Booking.TotalGuestsCount
@@ -44,7 +47,7 @@
             </div>
         </div>
     </td>
-    <td>
+    <td data-label="Статус">
         <div class="d-flex flex-column gap-1">
             <div>
                 @if (Booking.IsFirstTimeGuest)
@@ -68,7 +71,7 @@
             </div>
         </div>
     </td>
-    <td class="text-end">
+    <td class="text-end table-actions" data-label="Действия">
         <div class="btn-group">
             <button class="btn btn-outline-primary btn-sm"
                     @onclick='() => OnEdit.InvokeAsync(Booking.Id)'
@@ -96,9 +99,9 @@
 
     private string GetUnitBadgeClass(ReservedUnits unit) => unit switch
     {
-        ReservedUnits.PondSide => "bg-info",
-        ReservedUnits.ParkingSide => "bg-secondary",
-        ReservedUnits.WholeHouse => "bg-primary",
-        _ => "bg-secondary"
+        ReservedUnits.PondSide => "badge-unit-pond",
+        ReservedUnits.ParkingSide => "badge-unit-park",
+        ReservedUnits.WholeHouse => "badge-unit-whole",
+        _ => "badge-unit-park"
     };
 }

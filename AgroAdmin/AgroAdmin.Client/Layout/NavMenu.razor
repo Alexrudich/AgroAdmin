@@ -1,63 +1,87 @@
-﻿@inject NavigationManager Navigation
+@inject NavigationManager Navigation
 @inject IJSRuntime JS
 
-<div class="top-row ps-3 navbar navbar-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="">Администрирование</a>
+<div class="top-row">
+    <a class="navbar-brand" href="" @onclick="CloseMenu">
+        <span class="brand-mark"><i class="bi bi-tree"></i></span>
+        <span class="brand-text">
+            <span class="brand-name">AgroAdmin</span>
+            <span class="brand-subtitle">Управление усадьбой</span>
+        </span>
+    </a>
+</div>
+
+<input id="nav-toggle" type="checkbox" title="Навигация" class="navbar-toggler" @bind="isMenuOpen" />
+<label class="nav-backdrop" for="nav-toggle" aria-label="Закрыть навигацию"></label>
+
+<div class="nav-scrollable">
+    <div class="drawer-brand">
+        <span class="brand-mark"><i class="bi bi-tree"></i></span>
+        <span class="brand-text">
+            <span class="brand-name">AgroAdmin</span>
+            <span class="brand-subtitle">Меню</span>
+        </span>
+    </div>
+
+    <nav class="nav flex-column">
+        <div class="nav-section-label">Работа</div>
+
+        <NavLink class="nav-link" href="bookings" @onclick="CloseMenu">
+            <i class="bi bi-journal-check" aria-hidden="true"></i>
+            <span>Бронирования</span>
+        </NavLink>
+
+        <NavLink class="nav-link" href="calendar" @onclick="CloseMenu">
+            <i class="bi bi-calendar3" aria-hidden="true"></i>
+            <span>Календарь</span>
+        </NavLink>
+
+        <NavLink class="nav-link" href="guests" @onclick="CloseMenu">
+            <i class="bi bi-people" aria-hidden="true"></i>
+            <span>Гости</span>
+        </NavLink>
+
+        <div class="nav-section-label">Настройки</div>
+
+        <NavLink class="nav-link" href="notifications" @onclick="CloseMenu">
+            <i class="bi bi-bell" aria-hidden="true"></i>
+            <span>Напоминания</span>
+        </NavLink>
+
+        <NavLink class="nav-link" href="pricingconfig" @onclick="CloseMenu">
+            <i class="bi bi-cash-coin" aria-hidden="true"></i>
+            <span>Настройка цен</span>
+        </NavLink>
+
+        <NavLink class="nav-link" href="health-dashboard" @onclick="CloseMenu">
+            <i class="bi bi-activity" aria-hidden="true"></i>
+            <span>Состояние</span>
+        </NavLink>
+    </nav>
+
+    <div class="sidebar-footer">
+        <div class="sidebar-status">
+            <span class="status-dot"></span>
+            Система работает
+        </div>
+        <button class="nav-link logout-link" @onclick="HandleLogout">
+            <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+            <span>Выйти</span>
+        </button>
     </div>
 </div>
 
-<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
-
-<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
-    <nav class="nav flex-column h-100">
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="bookings">
-                <span class="bi bi-calendar-check" aria-hidden="true"></span> Бронирования
-            </NavLink>
-        </div>
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="calendar">
-                <span class="bi bi-calendar3" aria-hidden="true"></span> Календарь
-            </NavLink>
-        </div>
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="guests">
-                <span class="bi bi-people" aria-hidden="true"></span> Гости
-            </NavLink>
-        </div>
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="notifications">
-                <span class="bi bi-bell-fill-nav-menu" aria-hidden="true"></span> Напоминания
-            </NavLink>
-        </div>
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="pricingconfig">
-                <span class="bi bi-calculator" aria-hidden="true"></span> Настройка цен
-            </NavLink>
-        </div>
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="health-dashboard">
-                <span class="bi bi-bar-chart-line" aria-hidden="true"></span> Состояние
-            </NavLink>
-        </div>
-
-        <div class="nav-item px-3 mt-auto">
-            <button class="nav-link" @onclick="HandleLogout">
-                <span class="bi bi-box-arrow-right" aria-hidden="true"></span> Выйти
-            </button>
-        </div>
-    </nav>
-</div>
-
 @code {
+    private bool isMenuOpen;
+
+    private void CloseMenu()
+    {
+        isMenuOpen = false;
+    }
+
     private async Task HandleLogout()
     {
+        isMenuOpen = false;
         await JS.InvokeVoidAsync("localStorage.removeItem", "is_auth");
         Navigation.NavigateTo("/login", forceLoad: true);
     }
