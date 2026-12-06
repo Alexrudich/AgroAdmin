@@ -361,7 +361,7 @@ public class TelegramService : ITelegramService
         try
         {
             var availability = await _apiClient.GetAvailabilityAsync(startDate, endDate);
-            if (!availability.Any())
+            if (availability.Count == 0)
             {
                 await botClient.SendTextMessageAsync(chatId, "❌ Не удалось получить данные о загрузке", cancellationToken: ct);
                 return;

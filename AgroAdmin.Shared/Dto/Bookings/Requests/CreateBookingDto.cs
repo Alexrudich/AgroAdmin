@@ -1,6 +1,6 @@
-﻿using AgroAdmin.Shared.Dto.Guests;
+﻿using System.ComponentModel.DataAnnotations;
+using AgroAdmin.Shared.Dto.Guests;
 using AgroAdmin.Shared.Enums;
-using System.ComponentModel.DataAnnotations;
 
 namespace AgroAdmin.Shared.Dto.Bookings.Requests;
 

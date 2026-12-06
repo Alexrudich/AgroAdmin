@@ -1,9 +1,9 @@
-﻿using AgroAdmin.Infrastructure.Persistence;
-using AgroAdmin.Domain.Models;
+﻿using AgroAdmin.Domain.Models;
+using AgroAdmin.Infrastructure.Persistence;
+using AgroAdmin.Shared.Dto.Bookings.Events;
 using AgroAdmin.Shared.Enums;
 using AgroAdmin.Shared.Extensions;
 using MassTransit;
-using AgroAdmin.Shared.Dto.Bookings.Events;
 
 namespace AgroAdmin.NotificationWorker.Consumers;
 

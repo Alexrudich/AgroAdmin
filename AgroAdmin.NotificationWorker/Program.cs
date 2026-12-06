@@ -1,8 +1,8 @@
-﻿using AgroAdmin.Infrastructure.Persistence;
+﻿using System.Text;
+using AgroAdmin.Infrastructure.Persistence;
 using AgroAdmin.NotificationWorker.Consumers;
 using MassTransit;
 using Microsoft.EntityFrameworkCore;
-using System.Text;
 
 Console.OutputEncoding = Encoding.UTF8;
 var builder = Host.CreateApplicationBuilder(args);

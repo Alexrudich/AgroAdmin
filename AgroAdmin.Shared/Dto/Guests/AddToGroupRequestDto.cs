@@ -1,7 +1,6 @@
-﻿namespace AgroAdmin.Shared.Dto.Guests
+﻿namespace AgroAdmin.Shared.Dto.Guests;
+
+public class AddToGroupRequestDto
 {
-    public class AddToGroupRequestDto
-    {
-        public int GroupId { get; set; }
-    }
+    public int GroupId { get; set; }
 }

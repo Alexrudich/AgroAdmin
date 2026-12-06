@@ -2,15 +2,15 @@
 using AgroAdmin.Infrastructure.Abstractions;
 using AgroAdmin.Infrastructure.Persistence;
 using AgroAdmin.Shared.Extensions;
+using Google.Apis.Auth.OAuth2;
+using Google.Apis.Drive.v3;
+using Google.Apis.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
-using OfficeOpenXml;
-using Google.Apis.Auth.OAuth2;
-using Google.Apis.Drive.v3;
-using Google.Apis.Services;
 using Newtonsoft.Json;
+using OfficeOpenXml;
 
 namespace AgroAdmin.Infrastructure.BackgroundServices;
 
@@ -181,7 +181,7 @@ public class DatabaseBackupService(
             .OrderBy(b => b.ArrivalDate)
             .ToListAsync(stoppingToken);
 
-        if (!bookings.Any()) return null;
+        if (bookings.Count == 0) return null;
 
         ExcelPackage.License.SetNonCommercialPersonal("AgroAdmin");
 
@@ -263,7 +263,7 @@ public class DatabaseBackupService(
             fileListRequest.IncludeItemsFromAllDrives = true;
             var existingFiles = await fileListRequest.ExecuteAsync();
 
-            if (existingFiles.Files != null && existingFiles.Files.Any())
+            if (existingFiles.Files != null && existingFiles.Files.Count > 0)
             {
                 logger.LogInformation("📄 Файл {FileName} уже существует, удаляем старый...", fileName);
                 var deleteRequest = service.Files.Delete(existingFiles.Files.First().Id);
@@ -317,7 +317,7 @@ public class DatabaseBackupService(
 
             var existingFolders = await listRequest.ExecuteAsync();
 
-            if (existingFolders.Files != null && existingFolders.Files.Any())
+            if (existingFolders.Files != null && existingFolders.Files.Count > 0)
             {
                 var existingFolder = existingFolders.Files.First();
                 logger.LogInformation("✅ Папка найдена: {FolderName} (ID: {FolderId})",
@@ -362,7 +362,7 @@ public class DatabaseBackupService(
                 .OrderBy(b => b.ArrivalDate)
                 .ToListAsync();
 
-            if (!allBookings.Any())
+            if (allBookings.Count == 0)
             {
                 return (false, "📭 Нет данных для бэкапа", null);
             }

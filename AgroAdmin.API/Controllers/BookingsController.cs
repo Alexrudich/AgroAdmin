@@ -193,7 +193,7 @@ public class BookingsController(
             }
 
             // 3. Если есть ошибки - возвращаем все сразу
-            if (errors.Any())
+            if (errors.Count > 0)
             {
                 var response = new
                 {
@@ -398,7 +398,7 @@ public class BookingsController(
             }
 
             // 3. Если есть ошибки - возвращаем все сразу
-            if (errors.Any())
+            if (errors.Count > 0)
             {
                 var response = new
                 {
@@ -489,7 +489,7 @@ public class BookingsController(
             return NoContent();
         }
         catch (Exception ex)
-        { 
+        {
             logger.LogError(ex, "Error updating booking {Id}", id);
             return BadRequest(new
             {
@@ -527,7 +527,7 @@ public class BookingsController(
             // 3. Возвращаем все ошибки сразу
             return Ok(new BookingValidationResult
             {
-                IsValid = !errors.Any(),
+                IsValid = errors.Count == 0,
                 Errors = errors,
                 EarliestAvailableDate = earliestAvailable
             });
@@ -665,7 +665,7 @@ public class BookingsController(
             return Ok(availability);
         }
         catch (Exception ex)
-        { 
+        {
             logger.LogError(ex, "Error getting availability");
             return StatusCode(500, new { error = "Internal server error" });
         }

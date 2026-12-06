@@ -1,9 +1,8 @@
-﻿namespace AgroAdmin.Shared.Enums
+﻿namespace AgroAdmin.Shared.Enums;
+
+public enum TelegramRole
 {
-    public enum TelegramRole
-    {
-        Viewer,   // Только просмотр
-        Manager,  // Может создавать бэкапы
-        Admin     // Полный доступ
-    }
+    Viewer,   // Только просмотр
+    Manager,  // Может создавать бэкапы
+    Admin     // Полный доступ
 }

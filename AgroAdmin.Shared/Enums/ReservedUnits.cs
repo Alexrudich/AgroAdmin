@@ -1,10 +1,9 @@
 ﻿
-namespace AgroAdmin.Shared.Enums
+namespace AgroAdmin.Shared.Enums;
+
+public enum ReservedUnits
 {
-    public enum ReservedUnits
-    {
-        PondSide,      // Половинка у пруда
-        ParkingSide,   // Половинка у парковки
-        WholeHouse     // Весь дом (оба юнита)
-    }
+    PondSide,      // Половинка у пруда
+    ParkingSide,   // Половинка у парковки
+    WholeHouse     // Весь дом (оба юнита)
 }

@@ -85,7 +85,7 @@ public class NotificationService(AppDbContext context) : INotificationService
             .Where(r => r.BookingId == bookingId && !r.IsSent)
             .ToListAsync();
 
-        if (reminders.Any())
+        if (reminders.Count > 0)
         {
             context.ScheduledReminders.RemoveRange(reminders);
             await context.SaveChangesAsync();

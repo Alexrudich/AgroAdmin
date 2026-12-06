@@ -2,9 +2,8 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace AgroAdmin.Shared.Dto.Telegram.Requests
+namespace AgroAdmin.Shared.Dto.Telegram.Requests;
+
+internal class BookingSummaryRequest
 {
-    internal class BookingSummaryRequest
-    {
-    }
 }

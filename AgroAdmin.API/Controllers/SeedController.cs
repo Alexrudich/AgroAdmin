@@ -296,7 +296,7 @@ public class SeedController(AppDbContext context) : ControllerBase
         return Ok(new
         {
             message = $"Загружено {guestsAdded} гостей и {bookingsAdded} броней",
-            errors = errors.Any() ? errors : null
+            errors = errors.Count > 0 ? errors : null
         });
     }
 

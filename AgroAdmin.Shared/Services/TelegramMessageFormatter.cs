@@ -1,8 +1,8 @@
-﻿using AgroAdmin.Shared.Dto.Bookings.Responses;
+﻿using System.Text;
+using AgroAdmin.Shared.Dto.Bookings.Responses;
 using AgroAdmin.Shared.Dto.Telegram.Responses;
 using AgroAdmin.Shared.Enums;
 using AgroAdmin.Shared.Extensions;
-using System.Text;
 
 namespace AgroAdmin.Shared.Services;
 
@@ -10,7 +10,7 @@ public static class TelegramMessageFormatter
 {
     public static string FormatNearestBookings(List<TelegramBookingDto> bookings, int days)
     {
-        if (!bookings.Any())
+        if (bookings.Count == 0)
         {
             return $"📭 *Нет бронирований на ближайшие {days} дней.*\n\n" +
                    "Используйте /checkFreeSlots чтобы посмотреть свободные даты.";
@@ -88,23 +88,23 @@ public static class TelegramMessageFormatter
 
         var partiallyFree = availability.Where(d => d.IsPartiallyFree).ToList();
 
-        if (partiallyFree.Any())
+        if (partiallyFree.Count > 0)
         {
             sb.AppendLine($"\n🟡 *Частично занято* (свободен 1 объект):");
 
             var onlyPondFree = partiallyFree.Where(d => d.IsPondSideFree && !d.IsParkingSideFree).Select(d => d.Date).ToList();
             var onlyParkingFree = partiallyFree.Where(d => !d.IsPondSideFree && d.IsParkingSideFree).Select(d => d.Date).ToList();
 
-            if (onlyPondFree.Any())
+            if (onlyPondFree.Count > 0)
                 sb.AppendLine(FormatDateRanges($"   🌊 Только {ReservedUnits.PondSide.GetRussianName()}", onlyPondFree));
 
-            if (onlyParkingFree.Any())
+            if (onlyParkingFree.Count > 0)
                 sb.AppendLine(FormatDateRanges($"   🚗 Только {ReservedUnits.ParkingSide.GetRussianName()}", onlyParkingFree));
         }
 
         var fullyOccupied = availability.Where(d => d.IsFullyOccupied).Select(d => d.Date).ToList();
 
-        if (fullyOccupied.Any())
+        if (fullyOccupied.Count > 0)
         {
             sb.AppendLine($"\n🔴 *Полностью занято* (все объекты):");
             sb.AppendLine(FormatDateRanges("   ", fullyOccupied));
@@ -154,7 +154,7 @@ public static class TelegramMessageFormatter
 
     private static string FormatDateRanges(string title, List<DateTime> dates)
     {
-        if (!dates.Any()) return "";
+        if (dates.Count == 0) return "";
 
         var ranges = new List<string>();
         var sorted = dates.OrderBy(d => d).ToList();
