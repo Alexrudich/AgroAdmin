@@ -365,3 +365,9 @@ FodyWeavers.xsd
 /.env
 /AgroAdmin/AgroAdmin/temp-keys
 secrets
+
+# SonarQube local scanner output
+.sonarqube/
+
+.sonarqube-token
+
