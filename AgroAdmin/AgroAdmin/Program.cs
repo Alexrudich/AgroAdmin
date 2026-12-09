@@ -72,7 +72,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
             // перед тем как кука будет создана, проверяем User-Agent
             OnSigningIn = ctx =>
             {
-                var userAgent = ctx.Request.Headers["User-Agent"].ToString();
+                var userAgent = ctx.Request.Headers.UserAgent.ToString();
 
                 // Определяем старые Safari (iOS 12 и ниже) и некоторые версии Chrome
                 var isProblemBrowser = userAgent.Contains("iPhone OS 12") ||
@@ -232,7 +232,7 @@ app.Use(async (context, next) =>
     if (!string.IsNullOrEmpty(path) && path.Contains("api/"))
     {
         var hasAuthCookie = context.Request.Cookies.ContainsKey("AgroAdmin.Auth");
-        var userAgent = context.Request.Headers["User-Agent"].ToString();
+        var userAgent = context.Request.Headers.UserAgent.ToString();
         var isMobile = userAgent.Contains("Android") || userAgent.Contains("iPhone") || userAgent.Contains("iPad");
 
         Log.Information("[AUTH DEBUG] Path: {Path}, HasCookie: {HasCookie}, IsMobile: {IsMobile}, UA: {UserAgent}",
@@ -254,4 +254,4 @@ app.MapRazorComponents<App>()
 
 app.MapMethods("/health", ["GET", "HEAD"], () => Results.Ok("Healthy"));
 
-app.Run();
+await app.RunAsync();

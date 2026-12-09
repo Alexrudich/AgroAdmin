@@ -40,7 +40,7 @@ public class PricingConfigurationService(AppDbContext context)
         };
     }
 
-    private PricingConfigurationDto GetDefaultConfiguration()
+    private static PricingConfigurationDto GetDefaultConfiguration()
     {
         return new PricingConfigurationDto
         {

@@ -159,13 +159,13 @@
         Service.OnPhoneSearchInput(e.Value?.ToString() ?? "");
     }
 
-    private async void HideNameDropdown()
+    private async Task HideNameDropdown()
     {
         await Task.Delay(200);
         Service.HideNameDropdown();
     }
 
-    private async void HidePhoneDropdown()
+    private async Task HidePhoneDropdown()
     {
         await Task.Delay(200);
         Service.HidePhoneDropdown();

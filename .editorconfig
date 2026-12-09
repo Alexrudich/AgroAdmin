@@ -178,6 +178,14 @@ ij_visual_guides = 150
 max_line_length = 150
 
 ########################################
+# Analyzer suppressions                #
+########################################
+[*.cs]
+# CA1873: warns about logging arguments that may allocate (e.g. arrays).
+# These logs are not on hot paths, so the extra guard is not worth the noise.
+dotnet_diagnostic.CA1873.severity = none
+
+########################################
 # JSON / YAML / Markdown             #
 ########################################
 [*.{json,jsonc,yml,yaml}]
