@@ -26,6 +26,9 @@ public class BookingsController(
     INotificationService notificationService,
     ILogger<BookingsController> logger) : ControllerBase
 {
+    private static readonly string[] CreateBookingError = ["Ошибка при создании брони"];
+    private static readonly string[] UpdateBookingError = ["Ошибка при обновлении брони"];
+
     [HttpGet]
     public async Task<ActionResult<PagedResultDto<BookingDto>>> GetAll([FromQuery] BookingFilterDto filter)
     {
@@ -37,9 +40,9 @@ public class BookingsController(
         // ПРИМЕНЯЕМ ФИЛЬТРЫ
         if (!string.IsNullOrWhiteSpace(filter.SearchTerm))
         {
-            var searchTerm = filter.SearchTerm.ToLower();
+            var searchTerm = filter.SearchTerm;
             query = query.Where(b =>
-                (b.Guest.FullName != null && b.Guest.FullName.ToLower().Contains(searchTerm)) ||
+                (b.Guest.FullName != null && b.Guest.FullName.Contains(searchTerm)) ||
                 (b.Guest.Phone != null && b.Guest.Phone.Contains(searchTerm))
             );
         }
@@ -193,7 +196,7 @@ public class BookingsController(
             }
 
             // 3. Если есть ошибки - возвращаем все сразу
-            if (errors.Any())
+            if (errors.Count > 0)
             {
                 var response = new
                 {
@@ -349,7 +352,7 @@ public class BookingsController(
             logger.LogError(ex, "Error creating booking");
             return BadRequest(new
             {
-                errors = new[] { "Ошибка при создании брони" },
+                errors = CreateBookingError,
                 type = "error"
             });
         }
@@ -398,7 +401,7 @@ public class BookingsController(
             }
 
             // 3. Если есть ошибки - возвращаем все сразу
-            if (errors.Any())
+            if (errors.Count > 0)
             {
                 var response = new
                 {
@@ -489,11 +492,11 @@ public class BookingsController(
             return NoContent();
         }
         catch (Exception ex)
-        { 
+        {
             logger.LogError(ex, "Error updating booking {Id}", id);
             return BadRequest(new
             {
-                errors = new[] { "Ошибка при обновлении брони" },
+                errors = UpdateBookingError,
                 type = "error"
             });
         }
@@ -527,7 +530,7 @@ public class BookingsController(
             // 3. Возвращаем все ошибки сразу
             return Ok(new BookingValidationResult
             {
-                IsValid = !errors.Any(),
+                IsValid = errors.Count == 0,
                 Errors = errors,
                 EarliestAvailableDate = earliestAvailable
             });
@@ -665,7 +668,7 @@ public class BookingsController(
             return Ok(availability);
         }
         catch (Exception ex)
-        { 
+        {
             logger.LogError(ex, "Error getting availability");
             return StatusCode(500, new { error = "Internal server error" });
         }

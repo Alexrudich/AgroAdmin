@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SonarScanner for .NET settings. Passed explicitly with /s:scripts/sonar-scan.ps1.
+  sonar.projectKey / projectName / projectVersion are set on the command line,
+  because the scanner does not allow them in this file.
+-->
+<SonarQubeAnalysisProperties xmlns="http://www.sonarsource.com/msbuild/integration/2015/1">
+  <Property Name="sonar.sourceEncoding">UTF-8</Property>
+
+  <!-- C# / .NET -->
+  <Property Name="sonar.cs.analyzeRazorCode">true</Property>
+
+  <!-- Sources are provided by the MSBuild integration; do not set sonar.sources. -->
+
+  <!-- Ignore build output, generated code, client libs and local tooling -->
+  <Property Name="sonar.exclusions">**/bin/**,**/obj/**,**/node_modules/**,**/wwwroot/lib/**,**/Migrations/**,**/*.Designer.cs,**/*.g.cs,**/docker-compose*.yml,.sonarqube/**</Property>
+
+  <!-- Coverage report produced by `dotnet test` with the XPlat Code Coverage collector -->
+  <Property Name="sonar.cs.opencover.reportsPaths">**/TestResults/**/coverage.opencover.xml</Property>
+</SonarQubeAnalysisProperties>

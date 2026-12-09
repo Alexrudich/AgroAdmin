@@ -4,7 +4,7 @@ namespace AgroAdmin.Infrastructure.Abstractions;
 
 public interface ITelegramService
 {
-    Task SendMessageAsync(string message, string? targetChatId = null);
+    Task SendMessageAsync(string message, string? targetChatId = null, CancellationToken cancellationToken = default);
     Task SendBookingNotificationAsync(BookingDto booking);
     Task StartReceivingAsync(CancellationToken cancellationToken);
     Task StopReceivingAsync();

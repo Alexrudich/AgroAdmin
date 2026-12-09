@@ -1,8 +1,7 @@
-﻿namespace AgroAdmin.Shared.Dto.Auth
+﻿namespace AgroAdmin.Shared.Dto.Auth;
+
+public class AuthStatusDto
 {
-    public class AuthStatusDto
-    {
-        public bool IsAuthenticated { get; set; }
-        public string? Username { get; set; }
-    }
+    public bool IsAuthenticated { get; set; }
+    public string? Username { get; set; }
 }

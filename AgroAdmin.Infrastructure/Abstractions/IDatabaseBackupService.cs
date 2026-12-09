@@ -1,7 +1,6 @@
-﻿namespace AgroAdmin.Infrastructure.Abstractions
+﻿namespace AgroAdmin.Infrastructure.Abstractions;
+
+public interface IDatabaseBackupService
 {
-    public interface IDatabaseBackupService
-    {
-        Task<(bool Success, string Message, string? FileLink)> CreateManualBackupAsync();
-    }
+    Task<(bool Success, string Message, string? FileLink)> CreateManualBackupAsync();
 }

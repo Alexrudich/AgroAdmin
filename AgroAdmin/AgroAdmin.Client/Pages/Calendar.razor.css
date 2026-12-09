@@ -1,4 +1,4 @@
-﻿/* ========================================
+/* ========================================
    1. СЕТКА КАЛЕНДАРЯ
    ======================================== */
 .calendar-grid {
@@ -586,5 +586,452 @@
 
     .info-badge {
         font-size: 0.6rem;
+    }
+}
+/* ========================================
+   7. MODERN THEME OVERRIDES
+   ======================================== */
+.calendar-grid {
+    border: 1px solid var(--agro-border);
+    border-radius: 18px;
+    box-shadow: var(--agro-shadow-sm);
+    background: var(--agro-surface);
+}
+
+.calendar-header {
+    background: var(--agro-surface-muted);
+    border-bottom: 1px solid var(--agro-border);
+}
+
+.header-cell {
+    color: var(--agro-text-muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.calendar-cell {
+    border: 1px solid var(--agro-border);
+    min-height: 108px;
+}
+
+.calendar-cell.selected {
+    box-shadow: inset 0 0 0 2px var(--agro-primary);
+    z-index: 1;
+}
+
+.cell-free {
+    background: linear-gradient(180deg, #f4fcf6 0%, #e8f5ec 100%);
+}
+
+.cell-free:hover {
+    background: linear-gradient(180deg, #e8f5ec 0%, #d6f0de 100%);
+}
+
+.cell-one {
+    background: linear-gradient(180deg, #fffaf0 0%, #fef3c7 100%);
+}
+
+.cell-one:hover {
+    background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+}
+
+.cell-both {
+    background: linear-gradient(180deg, #fff5f5 0%, #fee2e2 100%);
+}
+
+.cell-both:hover {
+    background: linear-gradient(180deg, #fee2e2 0%, #fecaca 100%);
+}
+
+.date-number {
+    top: 6px;
+    left: 7px;
+    color: var(--agro-text-muted);
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.75);
+    padding: 1px 6px;
+    border-radius: 999px;
+}
+
+.badge {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid currentColor;
+    font-weight: 600;
+}
+
+.badge-pond {
+    color: #0369a1;
+}
+
+.badge-park {
+    color: #15803d;
+}
+
+.badge-whole {
+    color: #7e22ce;
+}
+
+.modal-overlay {
+    background: rgba(13, 43, 33, 0.45);
+    backdrop-filter: blur(4px);
+}
+
+.modal-content {
+    background: var(--agro-surface);
+    border: 1px solid var(--agro-border);
+    border-radius: 20px;
+    box-shadow: var(--agro-shadow);
+}
+
+.modal-header {
+    border-bottom-color: var(--agro-border);
+}
+
+.modal-close {
+    color: var(--agro-text-muted);
+}
+
+.modal-close:hover {
+    background: var(--agro-surface-muted);
+    color: var(--agro-text);
+}
+
+.booking-card {
+    background: var(--agro-surface-muted);
+    border: 1px solid var(--agro-border);
+    border-radius: 14px;
+}
+
+.booking-card:hover {
+    background: var(--agro-primary-soft);
+}
+
+.booking-name {
+    color: var(--agro-text);
+}
+
+.booking-details {
+    color: var(--agro-text-muted);
+}
+
+.create-section {
+    border-top-color: var(--agro-border);
+}
+
+.create-title {
+    color: var(--agro-text-muted);
+}
+
+.create-btn {
+    border-color: var(--agro-border-strong);
+    background: var(--agro-surface);
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.create-pond {
+    color: #0369a1;
+    border-color: #0369a1;
+}
+
+.create-pond:hover {
+    background: #e0f2fe;
+}
+
+.create-park {
+    color: #15803d;
+    border-color: #15803d;
+}
+
+.create-park:hover {
+    background: var(--agro-primary-soft);
+}
+
+.create-whole {
+    color: #7e22ce;
+    border-color: #7e22ce;
+}
+
+.create-whole:hover {
+    background: #f3e8ff;
+}
+
+.month-navigation {
+    background: var(--agro-surface);
+    border-color: var(--agro-border);
+    box-shadow: var(--agro-shadow-sm);
+}
+
+.month-selector {
+    background: var(--agro-surface-muted);
+}
+
+.month-selector:hover {
+    background: var(--agro-primary-soft);
+}
+
+.current-month-display {
+    color: var(--agro-text);
+}
+
+.dropdown-icon {
+    color: var(--agro-text-muted);
+}
+
+.month-nav-btn {
+    color: var(--agro-text-muted);
+}
+
+.month-nav-btn:hover {
+    background: var(--agro-primary-soft);
+    color: var(--agro-primary);
+}
+
+.today-nav-btn {
+    background: var(--agro-primary);
+}
+
+.today-nav-btn:hover {
+    background: var(--agro-primary-hover);
+}
+
+.month-picker-dropdown {
+    background: var(--agro-surface);
+    border-color: var(--agro-border);
+    box-shadow: var(--agro-shadow);
+}
+
+.month-picker-year {
+    color: var(--agro-text);
+}
+
+.month-picker-nav {
+    background: var(--agro-surface);
+    border-color: var(--agro-border);
+    color: var(--agro-text-muted);
+}
+
+.month-picker-item {
+    color: var(--agro-text-muted);
+}
+
+.month-picker-item:hover {
+    background: var(--agro-primary-soft);
+    color: var(--agro-text);
+}
+
+.month-picker-item.selected {
+    background: var(--agro-primary);
+    color: #fff;
+}
+
+.booking-info {
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.booking-info:hover {
+    background: #fff;
+}
+
+.info-badge.badge-pond {
+    color: #0369a1;
+}
+
+.info-badge.badge-park {
+    color: #15803d;
+}
+
+.info-badge.badge-whole {
+    color: #7e22ce;
+}
+
+.info-name {
+    color: var(--agro-text);
+}
+
+.info-details {
+    color: var(--agro-text-muted);
+}
+
+.unit-indicators {
+    display: none;
+}
+
+.calendar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem 1rem;
+    margin-top: 0.9rem;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--agro-border);
+    border-radius: 12px;
+    background: var(--agro-surface);
+    color: var(--agro-text-muted);
+    font-size: 0.78rem;
+}
+
+.calendar-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.legend-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+.legend-free {
+    background: #e8f5ec;
+    border: 1px solid #bbf7d0;
+}
+
+.legend-partial {
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+}
+
+.legend-full {
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+}
+
+.legend-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.legend-dot.unit-pond {
+    background: #0369a1;
+}
+
+.legend-dot.unit-park {
+    background: #15803d;
+}
+
+.legend-dot.unit-whole {
+    background: #7e22ce;
+}
+
+.day-empty {
+    padding: 0.75rem 0;
+    color: var(--agro-text-muted);
+    font-size: 0.9rem;
+}
+
+.mobile-day-panel {
+    display: none;
+}
+
+.calendar-create-btn {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .modal-overlay {
+        display: none !important;
+    }
+
+    .date-number {
+        top: 4px;
+        left: 4px;
+        font-size: 0.66rem;
+        padding: 1px 5px;
+    }
+
+    .unit-indicators {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        position: absolute;
+        left: 7px;
+        bottom: 5px;
+        z-index: 2;
+    }
+
+    .unit-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #e5e7eb;
+        border: 1px solid #cbd5e1;
+    }
+
+    .unit-dot.unit-pond {
+        background: #0369a1;
+        border-color: #0369a1;
+    }
+
+    .unit-dot.unit-park {
+        background: #15803d;
+        border-color: #15803d;
+    }
+
+    .unit-dot.unit-whole {
+        background: #7e22ce;
+        border-color: #7e22ce;
+    }
+
+    .calendar-cell {
+        min-height: auto !important;
+    }
+
+    .calendar-body {
+        gap: 1px;
+    }
+
+    .calendar-legend {
+        font-size: 0.72rem;
+        gap: 0.45rem 0.8rem;
+        padding: 0.65rem 0.75rem;
+    }
+
+    .mobile-day-panel {
+        display: block;
+        margin-top: 1rem;
+        padding: 1rem;
+        background: var(--agro-surface);
+        border: 1px solid var(--agro-border);
+        border-radius: 18px;
+        box-shadow: var(--agro-shadow-sm);
+    }
+
+    .mobile-day-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 0.85rem;
+    }
+
+    .mobile-day-kicker {
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--agro-text-muted);
+    }
+
+    .mobile-day-title {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--agro-text);
+    }
+
+    .calendar-create-btn {
+        display: inline-flex;
+        width: 100%;
+        justify-content: center;
+        margin-top: 0.75rem;
     }
 }

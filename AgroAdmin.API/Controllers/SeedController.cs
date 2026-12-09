@@ -1,4 +1,5 @@
 ﻿using AgroAdmin.Domain.Models;
+using System.Security.Cryptography;
 using AgroAdmin.Infrastructure.Persistence;
 using AgroAdmin.Shared.Enums;
 using Microsoft.AspNetCore.Authorization;
@@ -33,7 +34,6 @@ public class SeedController(AppDbContext context) : ControllerBase
                       "Если нужно создать заново, сначала вызовите clear.");
         }
 
-        var rand = new Random();
         var newGuests = new List<Guest>();
         var newBookings = new List<Booking>();
 
@@ -43,11 +43,11 @@ public class SeedController(AppDbContext context) : ControllerBase
         // Создаем 25 гостей (больше для пагинации)
         for (int i = 0; i < 25; i++)
         {
-            var firstName = firstNames[rand.Next(firstNames.Length)];
-            var lastName = lastNames[rand.Next(lastNames.Length)];
+            var firstName = firstNames[RandomNumberGenerator.GetInt32(firstNames.Length)];
+            var lastName = lastNames[RandomNumberGenerator.GetInt32(lastNames.Length)];
             var fullName = $"[TEST] {firstName} {lastName}";
-            var phone = $"+37529{rand.Next(1000000, 9999999)}";
-            var comment = rand.Next(100) < 20 ? "Постоянный клиент" : null;
+            var phone = $"+37529{RandomNumberGenerator.GetInt32(1000000, 9999999)}";
+            var comment = RandomNumberGenerator.GetInt32(100) < 20 ? "Постоянный клиент" : null;
 
             newGuests.Add(new Guest(fullName, phone, comment));
         }
@@ -69,16 +69,16 @@ public class SeedController(AppDbContext context) : ControllerBase
         while (newBookings.Count < targetNewRecords && attempts < 1000)
         {
             attempts++;
-            var guest = guests[rand.Next(guests.Count)];
+            var guest = guests[RandomNumberGenerator.GetInt32(guests.Count)];
 
             // Даты от -30 до +90 дней
-            var arrival = DateTime.UtcNow.AddDays(rand.Next(-30, 90)).Date;
-            var departure = arrival.AddDays(rand.Next(1, 14)); // от 1 до 14 дней
-            var unit = (ReservedUnits)rand.Next(0, 3);
+            var arrival = DateTime.UtcNow.AddDays(RandomNumberGenerator.GetInt32(-30, 90)).Date;
+            var departure = arrival.AddDays(RandomNumberGenerator.GetInt32(1, 14)); // от 1 до 14 дней
+            var unit = (ReservedUnits)RandomNumberGenerator.GetInt32(0, 3);
 
-            var adults = rand.Next(1, 6);
-            var children = rand.Next(0, 4);
-            var infants = rand.Next(0, 2);
+            var adults = RandomNumberGenerator.GetInt32(1, 6);
+            var children = RandomNumberGenerator.GetInt32(0, 4);
+            var infants = RandomNumberGenerator.GetInt32(0, 2);
             var total = adults + children + infants;
 
             int maxCapacity = (unit == ReservedUnits.WholeHouse) ? 14 : 7;
@@ -123,12 +123,12 @@ public class SeedController(AppDbContext context) : ControllerBase
                     adults: adults,
                     children: children,
                     infants: infants,
-                    hasDog: rand.Next(100) < 20,
-                    needsSauna: rand.Next(100) < 50,
-                    needsBanquetHall: rand.Next(100) < 15,
-                    isFirstTimeGuest: rand.Next(2) == 0, // 50/50 новые/постоянные
-                    adminNotes: rand.Next(100) < 20 ? "Нужны доп. полотенца" : null,
-                    feedbackComment: rand.Next(100) < 30 ? "Всё отлично, приедем ещё!" : null
+                    hasDog: RandomNumberGenerator.GetInt32(100) < 20,
+                    needsSauna: RandomNumberGenerator.GetInt32(100) < 50,
+                    needsBanquetHall: RandomNumberGenerator.GetInt32(100) < 15,
+                    isFirstTimeGuest: RandomNumberGenerator.GetInt32(2) == 0, // 50/50 новые/постоянные
+                    adminNotes: RandomNumberGenerator.GetInt32(100) < 20 ? "Нужны доп. полотенца" : null,
+                    feedbackComment: RandomNumberGenerator.GetInt32(100) < 30 ? "Всё отлично, приедем ещё!" : null
                 );
 
                 newBookings.Add(booking);
@@ -296,7 +296,7 @@ public class SeedController(AppDbContext context) : ControllerBase
         return Ok(new
         {
             message = $"Загружено {guestsAdded} гостей и {bookingsAdded} броней",
-            errors = errors.Any() ? errors : null
+            errors = errors.Count > 0 ? errors : null
         });
     }
 

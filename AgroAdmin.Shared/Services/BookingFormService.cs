@@ -1,4 +1,5 @@
-﻿using AgroAdmin.Shared.Dto.Bookings.Requests;
+﻿using System.Net.Http.Json;
+using AgroAdmin.Shared.Dto.Bookings.Requests;
 using AgroAdmin.Shared.Dto.Bookings.Responses;
 using AgroAdmin.Shared.Dto.Guests;
 using AgroAdmin.Shared.Dto.Pricing.Requests;
@@ -7,7 +8,6 @@ using AgroAdmin.Shared.Enums;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Logging;
-using System.Net.Http.Json;
 using Timer = System.Timers.Timer;
 
 namespace AgroAdmin.Shared.Services;
@@ -435,5 +435,9 @@ public class BookingFormService(
         }
     }
 
-    public void Dispose() => _debounceTimer?.Dispose();
+    public void Dispose()
+    {
+        _debounceTimer?.Dispose();
+        GC.SuppressFinalize(this);
+    }
 }

@@ -28,7 +28,7 @@ public class DatabaseScannerService(
 
                 var remindersToSend = pendingReminders.Where(r => r.ScheduledFor <= now).ToList();
 
-                if (remindersToSend.Any())
+                if (remindersToSend.Count > 0)
                 {
                     logger.LogInformation("📬 Sending {Count} reminders", remindersToSend.Count);
 
@@ -42,7 +42,10 @@ public class DatabaseScannerService(
                             _ => "🔔 "
                         };
 
-                        await telegram.SendMessageAsync(prefix + reminder.Message, reminder.TargetChatId);
+                        await telegram.SendMessageAsync(
+                            prefix + reminder.Message,
+                            reminder.TargetChatId,
+                            stoppingToken);
                         await notificationService.MarkAsSentAsync(reminder.Id);
                     }
                 }

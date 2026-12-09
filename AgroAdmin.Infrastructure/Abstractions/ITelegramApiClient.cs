@@ -1,10 +1,9 @@
 ﻿using AgroAdmin.Shared.Dto.Telegram.Responses;
 
-namespace AgroAdmin.Infrastructure.Abstractions
+namespace AgroAdmin.Infrastructure.Abstractions;
+
+public interface ITelegramApiClient
 {
-    public interface ITelegramApiClient
-    {
-        Task<List<TelegramBookingDto>> GetNearestBookingsAsync(int days);
-        Task<List<DailyAvailability>> GetAvailabilityAsync(DateTime startDate, DateTime endDate);
-    }
+    Task<List<TelegramBookingDto>> GetNearestBookingsAsync(int days);
+    Task<List<DailyAvailability>> GetAvailabilityAsync(DateTime startDate, DateTime endDate);
 }

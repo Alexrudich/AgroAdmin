@@ -1,8 +1,7 @@
-﻿namespace AgroAdmin.Shared.Dto.Guests
+﻿namespace AgroAdmin.Shared.Dto.Guests;
+
+public class CreateGroupRequestDto
 {
-    public class CreateGroupRequestDto
-    {
-        public string Name { get; set; } = string.Empty;
-        public string? Description { get; set; }
-    }
+    public string Name { get; set; } = string.Empty;
+    public string? Description { get; set; }
 }

@@ -52,7 +52,7 @@ public class AuthController : ControllerBase
     [HttpPost("logout")]
     public async Task<IActionResult> Logout()
     {
-        await  _authService.LogoutAsync();
+        await _authService.LogoutAsync();
         return Ok(new { message = "Logged out successfully" });
     }
 

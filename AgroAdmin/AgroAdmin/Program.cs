@@ -33,15 +33,18 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddHttpClient();
 
 // --- 3. БЕЗОПАСНОСТЬ ---
-builder.Services.AddCors(options => {
-    options.AddPolicy("AllowSpecificOrigin", policy => {
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowSpecificOrigin", policy =>
+    {
         policy.WithOrigins("https://agroadmin.runasp.net", "http://localhost:8080")
             .AllowAnyMethod().AllowAnyHeader().AllowCredentials();
     });
 });
 
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
-    .AddCookie(options => {
+    .AddCookie(options =>
+    {
         options.Cookie.Name = "AgroAdmin.Auth";
         options.LoginPath = "/login";
         options.Cookie.HttpOnly = true;
@@ -69,7 +72,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
             // перед тем как кука будет создана, проверяем User-Agent
             OnSigningIn = ctx =>
             {
-                var userAgent = ctx.Request.Headers["User-Agent"].ToString();
+                var userAgent = ctx.Request.Headers.UserAgent.ToString();
 
                 // Определяем старые Safari (iOS 12 и ниже) и некоторые версии Chrome
                 var isProblemBrowser = userAgent.Contains("iPhone OS 12") ||
@@ -84,7 +87,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
                 return Task.CompletedTask;
             }
         };
-    }); 
+    });
 builder.Services.AddAuthorization();
 
 // --- 3.1 DATA PROTECTION ---
@@ -128,9 +131,11 @@ builder.Services.AddScoped<IBookingTelegramService, BookingTelegramService>();
 builder.Services.AddScoped<IHealthService, HealthService>();
 
 // --- 5. MASSTRANSIT ---
-builder.Services.AddMassTransit(x => {
+builder.Services.AddMassTransit(x =>
+{
     x.AddConsumer<BookingCreatedConsumer>();
-    x.UsingRabbitMq((context, cfg) => {
+    x.UsingRabbitMq((context, cfg) =>
+    {
         var rabbitUrl = builder.Configuration["RabbitMQ:Url"]
                         ?? builder.Configuration["RabbitMQ__Url"]
                         ?? Environment.GetEnvironmentVariable("RabbitMQ__Url");
@@ -227,7 +232,7 @@ app.Use(async (context, next) =>
     if (!string.IsNullOrEmpty(path) && path.Contains("api/"))
     {
         var hasAuthCookie = context.Request.Cookies.ContainsKey("AgroAdmin.Auth");
-        var userAgent = context.Request.Headers["User-Agent"].ToString();
+        var userAgent = context.Request.Headers.UserAgent.ToString();
         var isMobile = userAgent.Contains("Android") || userAgent.Contains("iPhone") || userAgent.Contains("iPad");
 
         Log.Information("[AUTH DEBUG] Path: {Path}, HasCookie: {HasCookie}, IsMobile: {IsMobile}, UA: {UserAgent}",
@@ -249,4 +254,4 @@ app.MapRazorComponents<App>()
 
 app.MapMethods("/health", ["GET", "HEAD"], () => Results.Ok("Healthy"));
 
-app.Run();
+await app.RunAsync();

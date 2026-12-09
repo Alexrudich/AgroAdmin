@@ -26,6 +26,10 @@
             }
         </div>
 
+        <button class="btn btn-primary calendar-create-btn" @onclick="CreateFromSelectedDate">
+            <i class="bi bi-plus-lg me-1"></i> Новая бронь
+        </button>
+
         @if (_showMonthPicker)
         {
             <div class="month-picker-dropdown">
@@ -84,7 +88,7 @@
                     else if (occupiedCount == 1) cellClass = "cell-one";
                     else cellClass = "cell-free";
 
-                    <div class="calendar-cell @cellClass @(date.Month != _currentMonth.Month ? "other-month" : "")"
+                    <div class="calendar-cell @cellClass @(date.Month != _currentMonth.Month ? "other-month" : "") @(_selectedDate?.Date == date.Date ? "selected" : "")"
                          @onclick="() => HandleCellClick(date, dayBookings)">
                         <div class="date-number">@date.Day</div>
                         @* Десктопная информация (скрывается на мобилке) *@
@@ -183,45 +187,44 @@
                             }
                         </div>
 
-                        @if (!isWholeOccupied && occupiedCount > 0)
-                        {
-                            <div class="mobile-badge-container">
+                        <div class="unit-indicators" aria-hidden="true">
+                            @if (isWholeOccupied)
+                            {
+                                <span class="unit-dot unit-whole"></span>
+                            }
+                            else
+                            {
                                 @if (isPondOccupied)
                                 {
-                                    <div class="badge badge-pond">Пруд</div>
+                                    <span class="unit-dot unit-pond"></span>
                                 }
                                 @if (isParkOccupied)
                                 {
-                                    <div class="badge badge-park">Парковка</div>
+                                    <span class="unit-dot unit-park"></span>
                                 }
-                            </div>
-                        }
-                        @if (isWholeOccupied)
-                        {
-                            <div class="mobile-badge-container">
-                                <div class="badge badge-whole">Дом</div>
-                            </div>
-                        }
+                            }
+                        </div>
                     </div>
                 }
             </div>
         </div>
+
+        <div class="calendar-legend">
+            <span><i class="legend-swatch legend-free"></i> Свободно</span>
+            <span><i class="legend-swatch legend-partial"></i> Частично</span>
+            <span><i class="legend-swatch legend-full"></i> Занято</span>
+            <span><i class="legend-dot unit-pond"></i> Пруд</span>
+            <span><i class="legend-dot unit-park"></i> Парковка</span>
+            <span><i class="legend-dot unit-whole"></i> Дом</span>
+        </div>
     }
 </div>
 
-@* Модалка *@
+@* Модалка (десктоп) *@
 @if (_selectedDate.HasValue)
 {
     var selDate = _selectedDate.Value;
     var bookings = GetBookingsForDate(selDate);
-    var pond = bookings.FirstOrDefault(b => b.ReservedUnit == ReservedUnits.PondSide);
-    var park = bookings.FirstOrDefault(b => b.ReservedUnit == ReservedUnits.ParkingSide);
-    var whole = bookings.FirstOrDefault(b => b.ReservedUnit == ReservedUnits.WholeHouse);
-
-    var isWholeOccupied = whole != null;
-    var isPondOccupied = pond != null;
-    var isParkOccupied = park != null;
-    var hasFreeSlots = !isWholeOccupied && (!isPondOccupied || !isParkOccupied);
 
     <div class="modal-overlay" @onclick="CloseModal">
         <div class="modal-content" @onclick:stopPropagation="true">
@@ -230,64 +233,41 @@
                 <button class="modal-close" @onclick="CloseModal">×</button>
             </div>
             <div class="modal-body">
-                @if (bookings.Any())
+                @if (bookings.Count == 0)
                 {
-                    @foreach (var b in bookings)
-                    {
-                        <div class="booking-card" @onclick="() => OnEditBooking(b)">
-                            <div class="booking-title">
-                                <span class="booking-badge @(b.ReservedUnit == ReservedUnits.PondSide ? "badge-pond" : b.ReservedUnit == ReservedUnits.ParkingSide ? "badge-park" : "badge-whole")">
-                                    @(b.ReservedUnit == ReservedUnits.PondSide ? "Пруд" : b.ReservedUnit == ReservedUnits.ParkingSide ? "Парковка" : "Дом")
-                                </span>
-                                <span class="booking-name">@b.Guest?.FullName</span>
-                            </div>
-                            <div class="booking-details">
-                                👥 @b.TotalGuestsCount чел.
-                                @if (b.NeedsSauna)
-                                {
-                                    <text>🌡️ Сауна</text>
-                                }
-                                @if (b.NeedsBanquetHall)
-                                {
-                                    <text>🥂 Зал</text>
-                                }
-                                @if (b.HasDog)
-                                {
-                                    <text>🐕 Собака</text>
-                                }
-                            </div>
-                        </div>
-                    }
+                    <div class="day-empty">На этот день броней нет</div>
                 }
-
-                @if (hasFreeSlots)
-                {
-                    <div class="create-section">
-                        <div class="create-title">Создать бронь:</div>
-                        @if (!isPondOccupied)
-                        {
-                            <button class="create-btn create-pond" @onclick="() => OnCreateBooking(selDate, ReservedUnits.PondSide)">
-                                🌊 Пруд
-                            </button>
-                        }
-                        @if (!isParkOccupied)
-                        {
-                            <button class="create-btn create-park" @onclick="() => OnCreateBooking(selDate, ReservedUnits.ParkingSide)">
-                                🚗 Парковка
-                            </button>
-                        }
-                        @if (!isPondOccupied && !isParkOccupied)
-                        {
-                            <button class="create-btn create-whole" @onclick="() => OnCreateBooking(selDate, ReservedUnits.WholeHouse)">
-                                🏠 Весь дом
-                            </button>
-                        }
-                    </div>
-                }
+                @RenderDayContent(bookings, selDate)
             </div>
         </div>
     </div>
 }
+
+@* Мобильная панель выбранного дня *@
+@{
+    var mobileDate = _selectedDate ?? DateTime.Today;
+    var mobileBookings = GetBookingsForDate(mobileDate);
+}
+
+<div class="mobile-day-panel">
+    <div class="mobile-day-header">
+        <div>
+            <div class="mobile-day-kicker">@(mobileDate.Date == DateTime.Today ? "Сегодня" : "Выбранный день")</div>
+            <div class="mobile-day-title">@mobileDate.ToString("dd MMMM yyyy")</div>
+        </div>
+        @if (mobileDate.Date != DateTime.Today)
+        {
+            <button class="btn btn-sm btn-outline-secondary" @onclick="SelectToday">Сегодня</button>
+        }
+    </div>
+
+    @if (mobileBookings.Count == 0)
+    {
+        <div class="day-empty">На этот день броней нет</div>
+    }
+
+    @RenderDayContent(mobileBookings, mobileDate)
+</div>
 @code {
     private List<BookingDto>? _allBookings;
     private readonly List<DateTime> _calendarDays = new();
@@ -409,6 +389,99 @@
         _allBookings?
             .Where(b => d.Date >= b.ArrivalDate.Date && d.Date < b.DepartureDate.Date)
             .ToList() ?? new();
+
+    private RenderFragment RenderDayContent(List<BookingDto> bookings, DateTime date) => @<text>
+        @foreach (var b in bookings)
+        {
+            <div class="booking-card" @onclick="() => OnEditBooking(b)">
+                <div class="booking-title">
+                    <span class="booking-badge @GetUnitBadgeClass(b.ReservedUnit)">@GetUnitLabel(b.ReservedUnit)</span>
+                    <span class="booking-name">@b.Guest?.FullName</span>
+                </div>
+                <div class="booking-details">
+                    👥 @b.TotalGuestsCount чел.
+                    @if (b.NeedsSauna)
+                    {
+                        <text>🌡️ Сауна</text>
+                    }
+                    @if (b.NeedsBanquetHall)
+                    {
+                        <text>🥂 Зал</text>
+                    }
+                    @if (b.HasDog)
+                    {
+                        <text>🐕 Собака</text>
+                    }
+                </div>
+            </div>
+        }
+
+        @if (HasFreeSlots(bookings))
+        {
+            <div class="create-section">
+                <div class="create-title">Создать бронь:</div>
+                @if (!IsPondOccupied(bookings))
+                {
+                    <button class="create-btn create-pond" @onclick="() => OnCreateBooking(date, ReservedUnits.PondSide)">
+                        🌊 Пруд
+                    </button>
+                }
+                @if (!IsParkOccupied(bookings))
+                {
+                    <button class="create-btn create-park" @onclick="() => OnCreateBooking(date, ReservedUnits.ParkingSide)">
+                        🚗 Парковка
+                    </button>
+                }
+                @if (!IsPondOccupied(bookings) && !IsParkOccupied(bookings))
+                {
+                    <button class="create-btn create-whole" @onclick="() => OnCreateBooking(date, ReservedUnits.WholeHouse)">
+                        🏠 Весь дом
+                    </button>
+                }
+            </div>
+        }
+    </text>;
+
+    private static bool IsPondOccupied(List<BookingDto> bookings) =>
+        bookings.Any(b => b.ReservedUnit == ReservedUnits.PondSide);
+
+    private static bool IsParkOccupied(List<BookingDto> bookings) =>
+        bookings.Any(b => b.ReservedUnit == ReservedUnits.ParkingSide);
+
+    private static bool IsWholeOccupied(List<BookingDto> bookings) =>
+        bookings.Any(b => b.ReservedUnit == ReservedUnits.WholeHouse);
+
+    private static bool HasFreeSlots(List<BookingDto> bookings) =>
+        !IsWholeOccupied(bookings) && (!IsPondOccupied(bookings) || !IsParkOccupied(bookings));
+
+    private static string GetUnitLabel(ReservedUnits unit) => unit switch
+    {
+        ReservedUnits.PondSide => "Пруд",
+        ReservedUnits.ParkingSide => "Парковка",
+        ReservedUnits.WholeHouse => "Дом",
+        _ => "Объект"
+    };
+
+    private static string GetUnitBadgeClass(ReservedUnits unit) => unit switch
+    {
+        ReservedUnits.PondSide => "badge-pond",
+        ReservedUnits.ParkingSide => "badge-park",
+        ReservedUnits.WholeHouse => "badge-whole",
+        _ => "badge-park"
+    };
+
+    private void SelectToday()
+    {
+        _selectedDate = DateTime.Today;
+        _currentMonth = DateTime.Today;
+        GenerateCalendar(_currentMonth.Year, _currentMonth.Month);
+    }
+
+    private void CreateFromSelectedDate()
+    {
+        var date = _selectedDate ?? DateTime.Today;
+        Nav.NavigateTo($"/bookings/create?start={date:yyyy-MM-dd}");
+    }
 
     private static IEnumerable<DayOfWeek> GetSortedDaysOfWeek() =>
         Enum.GetValues<DayOfWeek>()

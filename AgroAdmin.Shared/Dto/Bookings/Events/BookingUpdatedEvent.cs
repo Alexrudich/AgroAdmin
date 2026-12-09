@@ -1,4 +1,4 @@
-using AgroAdmin.Shared.Enums;
+﻿using AgroAdmin.Shared.Enums;
 
 namespace AgroAdmin.Shared.Dto.Bookings.Events;
 
