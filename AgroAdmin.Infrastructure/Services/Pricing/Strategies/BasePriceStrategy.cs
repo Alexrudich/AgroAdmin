@@ -45,7 +45,7 @@ public class BasePriceStrategy : IPricingStrategy
         });
     }
 
-    private string GetUnitName(ReservedUnits unit)
+    private static string GetUnitName(ReservedUnits unit)
     {
         return unit switch
         {

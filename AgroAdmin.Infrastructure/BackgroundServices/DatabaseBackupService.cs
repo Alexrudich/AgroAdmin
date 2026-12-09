@@ -134,7 +134,7 @@ public class DatabaseBackupService(
 
         if (filePath == null)
         {
-            logger.LogInformation("📭 Нет данных за {0}-{1:D2}", backupMonth.Year, backupMonth.Month);
+            logger.LogInformation("📭 Нет данных за {Year}-{Month:D2}", backupMonth.Year, backupMonth.Month);
             return;
         }
 

@@ -435,5 +435,9 @@ public class BookingFormService(
         }
     }
 
-    public void Dispose() => _debounceTimer?.Dispose();
+    public void Dispose()
+    {
+        _debounceTimer?.Dispose();
+        GC.SuppressFinalize(this);
+    }
 }
