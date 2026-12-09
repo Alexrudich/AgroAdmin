@@ -70,7 +70,7 @@ docker compose -f docker-compose.sonarqube.yml down -v
 | Файл | Назначение |
 | --- | --- |
 | `docker-compose.sonarqube.yml` | SonarQube + PostgreSQL |
-| `sonar-project.properties` | Параметры проекта и исключения |
+| `SonarQube.Analysis.xml` | Параметры проекта и исключения |
 | `scripts/sonar-up.ps1` | Запуск сервера |
 | `scripts/sonar-init.ps1` | Генерация токена сканера |
 | `scripts/sonar-scan.ps1` | Запуск анализа |
@@ -81,9 +81,13 @@ docker compose -f docker-compose.sonarqube.yml down -v
   поэтому `vm.max_map_count` выставляется в WSL-дистрибутиве `docker-desktop`.
   После перезапуска Docker Desktop достаточно снова запустить
   `scripts/sonar-up.ps1`.
+- Для проекта создан отдельный Quality Gate `AgroAdmin (no coverage)`: он
+  проверяет отсутствие новых нарушений и дублирования, но не требует покрытия,
+  пока в решении нет тестов. Когда тесты появятся, в него можно добавить условие
+  `new_coverage` (например, 80%).
 - Покрытие кода сейчас 0%: в решении нет тестовых проектов. Когда появятся,
   отчёт OpenCover можно собирать командой
   `dotnet test --collect:"XPlat Code Coverage"` — путь к отчёту уже указан в
-  `sonar-project.properties`.
+  `SonarQube.Analysis.xml`.
 - Исключены из анализа: `bin`, `obj`, `node_modules`, `wwwroot/lib`, миграции и
   сгенерированный код.

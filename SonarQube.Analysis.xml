@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SonarQubeAnalysisProperties xmlns="http://www.sonarsource.com/schema/SonarQube.Analysis.xml">
+  <Property Name="sonar.projectKey">AgroAdmin</Property>
+  <Property Name="sonar.projectName">AgroAdmin</Property>
+  <Property Name="sonar.projectVersion">1.0</Property>
+  <Property Name="sonar.sourceEncoding">UTF-8</Property>
+
+  <!-- C# / .NET -->
+  <Property Name="sonar.cs.analyzeRazorCode">true</Property>
+
+  <!-- Everything is analyzed from the repository root -->
+  <Property Name="sonar.sources">.</Property>
+
+  <!-- Ignore build output, generated code, client libs and local tooling -->
+  <Property Name="sonar.exclusions">**/bin/**,**/obj/**,**/node_modules/**,**/wwwroot/lib/**,**/Migrations/**,**/*.Designer.cs,**/*.g.cs,**/docker-compose*.yml,.sonarqube/**</Property>
+
+  <!-- Coverage report (produced by `dotnet test --collect:"XPlat Code Coverage"`) -->
+  <Property Name="sonar.cs.opencover.reportsPaths">**/TestResults/**/coverage.opencover.xml</Property>
+</SonarQubeAnalysisProperties>

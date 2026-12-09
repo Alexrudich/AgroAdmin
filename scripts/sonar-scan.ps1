@@ -20,7 +20,7 @@ if (-not $Token) {
     throw 'No SonarQube token found. Run scripts/sonar-init.ps1 or set the SONAR_TOKEN environment variable.'
 }
 
-dotnet sonarscanner begin /k:"$ProjectKey" /n:"AgroAdmin" /d:sonar.host.url="$HostUrl" /d:sonar.token="$Token"
+dotnet sonarscanner begin /k:"$ProjectKey" /n:"AgroAdmin" /s:"$root\SonarQube.Analysis.xml" /d:sonar.host.url="$HostUrl" /d:sonar.token="$Token"
 if ($LASTEXITCODE -ne 0) { throw 'sonarscanner begin failed' }
 
 dotnet build AgroAdmin.slnx -c $Configuration --no-incremental
