@@ -462,6 +462,48 @@ curl -s -H "Authorization: Bearer $SONAR_TOKEN" \
   "$SONAR_URL/api/project_branches/list?project=$PROJECT_KEY" | jq
 ```
 
+### 9.1.1. Выровнять main-ветку SonarQube с default-веткой GitLab
+
+SonarQube по умолчанию называет главную ветку `main`, а GitLab может использовать
+`develop` (или `master`). Сканер в CI автоматически подставляет
+`sonar.branch.name=<ветка>`, поэтому анализ push'а в `develop` может создать в
+Сонаре **отдельную ветку** `develop`, а старая `main` останется со старыми
+метриками. В итоге дашборд «main» показывает не тот код.
+
+Порядок исправления:
+
+1. Убедитесь, что анализ default-ветки уже прошёл (ветка `develop` появилась в
+   SonarQube).
+2. Назначьте её главной:
+
+```bash
+curl -s -X POST -H "Authorization: Bearer $SONAR_TOKEN" \
+  "$SONAR_URL/api/project_branches/set_main?project=$PROJECT_KEY&branch=$DEFAULT_BRANCH"
+```
+
+   В UI это **Project Settings → Branches & Pull Requests → Set as main branch**.
+3. Удалите устаревшую ветку `main` (если она больше не главная):
+
+```bash
+curl -s -X POST -H "Authorization: Bearer $SONAR_TOKEN" \
+  "$SONAR_URL/api/project_branches/delete?project=$PROJECT_KEY&branch=main"
+```
+
+4. Проверьте:
+
+```bash
+curl -s -H "Authorization: Bearer $SONAR_TOKEN" \
+  "$SONAR_URL/api/project_branches/list?project=$PROJECT_KEY" | jq \
+  '.branches[] | {name, isMain}'
+```
+
+Теперь push в `develop` обновляет главную ветку, а не создаёт параллельную.
+
+> **Подводный камень.** Если этого не сделать, CI-проверки могут быть зелёными
+> (они смотрят на PR/MR), а главный дашборд проекта — красным и устаревшим.
+> Это сбивает с толку при разборе «почему Sonar всё ещё показывает старые
+> ошибки».
+
 ### 9.2. MR-пайплайн
 
 1. Создайте MR из feature-ветки.
@@ -555,6 +597,8 @@ docker run --rm -v sonarqube_sonarqube_data:/data -v "$PWD":/backup alpine \
 | 20 | Токен в репозитории | только CI variable, masked |
 | 21 | `down -v` удалил данные | делать бэкап, не использовать `-v` в проде |
 | 22 | Обновление сломало UI | обновлять SonarQube и плагин вместе |
+| 23 | Главный дашборд показывает старое, PR — зелёные | выровнять main через `project_branches/set_main` |
+| 24 | Анализ default-ветки создал отдельную ветку | `set_main` на эту ветку + удалить старую `main` |
 
 ---
 
@@ -571,6 +615,7 @@ docker run --rm -v sonarqube_sonarqube_data:/data -v "$PWD":/backup alpine \
 9. В GitLab добавить `SONAR_TOKEN` и `SONAR_HOST_URL`.
 10. В репозиторий добавить `SonarQube.Analysis.xml` и `.gitlab-ci.yml`.
 11. Запустить пайплайн на default branch (создать проект и базу).
-12. Привязать Quality Gate к проекту (раздел 5.3).
-13. Создать MR и проверить анализ + декорацию.
-14. Включить **Pipelines must succeed** и защиту ветки.
+12. Выровнять main-ветку SonarQube с default-веткой GitLab (раздел 9.1.1).
+13. Привязать Quality Gate к проекту (раздел 5.3).
+14. Создать MR и проверить анализ + декорацию.
+15. Включить **Pipelines must succeed** и защиту ветки.
