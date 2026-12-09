@@ -7,6 +7,11 @@ SonarQube запускается отдельно от основного `docke
 закреплена на `26.11`, потому что версия плагина должна совпадать с версией
 сервера.
 
+Дополнительно:
+
+- [Развёртывание на Linux VM с GitLab](docs/SONARQUBE-GITLAB.md)
+- [Как пользоваться SonarQube](docs/SONARQUBE-USAGE.md)
+
 ## Требования
 
 - Docker Desktop (WSL2)
