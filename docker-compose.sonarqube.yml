@@ -1,3 +1,5 @@
+name: agroadmin
+
 services:
   sonarqube:
     # Pinned because the community branch plugin version must match SonarQube.
