@@ -29,10 +29,9 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || inputs.branch || github.ref_name }}
           fetch-depth: 0
 
-      - name: Setup .NET 10
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: '10.0.x'
+      - name: Verify .NET 10
+        shell: powershell
+        run: dotnet --version
 
       - name: Ensure SonarScanner
         shell: powershell
