@@ -49,7 +49,7 @@ public class TelegramService : ITelegramService
         _botClient = new TelegramBotClient(botToken);
     }
 
-    public async Task SendMessageAsync(string message, string? targetChatId = null)
+    public async Task SendMessageAsync(string message, string? targetChatId = null, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -67,7 +67,8 @@ public class TelegramService : ITelegramService
                     await _botClient.SendTextMessageAsync(
                         chatId: trimmedChatId,
                         text: message,
-                        parseMode: ParseMode.Html);
+                        parseMode: ParseMode.Html,
+                        cancellationToken: cancellationToken);
                     successCount++;
                 }
                 catch (Exception ex)
@@ -115,7 +116,7 @@ public class TelegramService : ITelegramService
     {
         if (_receivingCts != null)
         {
-            _receivingCts.Cancel();
+            await _receivingCts.CancelAsync();
             _receivingCts.Dispose();
             _logger.LogInformation("Telegram bot stopped receiving updates");
         }
@@ -314,7 +315,7 @@ public class TelegramService : ITelegramService
         }
     }
 
-    private async Task CheckFreeSlotsAsync(ITelegramBotClient botClient, Message message, CancellationToken ct)
+    private static async Task CheckFreeSlotsAsync(ITelegramBotClient botClient, Message message, CancellationToken ct)
     {
         var chatId = message.Chat.Id;
 
@@ -445,7 +446,7 @@ public class TelegramService : ITelegramService
         catch { }
     }
 
-    private async Task ShowBookingSummaryAsync(ITelegramBotClient botClient, long chatId, CancellationToken ct)
+    private static async Task ShowBookingSummaryAsync(ITelegramBotClient botClient, long chatId, CancellationToken ct)
     {
         // Показываем меню с кнопками для выбора периода
         var inlineKeyboard = new InlineKeyboardMarkup(new[]
