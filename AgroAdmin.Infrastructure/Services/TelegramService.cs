@@ -89,7 +89,7 @@ public class TelegramService : ITelegramService
     public async Task SendBookingNotificationAsync(BookingDto booking)
     {
         var message = TelegramMessageFormatter.FormatBookingMessage(booking);
-        await SendMessageAsync(message);
+        await SendMessageAsync(message, cancellationToken: CancellationToken.None);
     }
 
     public async Task StartReceivingAsync(CancellationToken cancellationToken)

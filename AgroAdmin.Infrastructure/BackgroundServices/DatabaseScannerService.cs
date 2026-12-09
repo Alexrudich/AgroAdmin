@@ -42,7 +42,10 @@ public class DatabaseScannerService(
                             _ => "🔔 "
                         };
 
-                        await telegram.SendMessageAsync(prefix + reminder.Message, reminder.TargetChatId);
+                        await telegram.SendMessageAsync(
+                            prefix + reminder.Message,
+                            reminder.TargetChatId,
+                            stoppingToken);
                         await notificationService.MarkAsSentAsync(reminder.Id);
                     }
                 }

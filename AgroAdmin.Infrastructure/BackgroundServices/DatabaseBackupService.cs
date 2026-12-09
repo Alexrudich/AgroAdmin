@@ -143,7 +143,9 @@ public class DatabaseBackupService(
 
         if (string.IsNullOrEmpty(fileLink))
         {
-            await telegram.SendMessageAsync($"❌ Ошибка загрузки бэкапа за {backupMonth.Year}-{backupMonth.Month:D2}");
+            await telegram.SendMessageAsync(
+                $"❌ Ошибка загрузки бэкапа за {backupMonth.Year}-{backupMonth.Month:D2}",
+                cancellationToken: stoppingToken);
             return;
         }
 
@@ -163,7 +165,7 @@ public class DatabaseBackupService(
         var message = $"📦 <b>Бэкап за {backupMonth.Year}-{backupMonth.Month:D2} готов</b>\n\n" +
                       $"📄 {fileName}\n\n" +
                       $"🔗 <a href=\"{fileLink}\">Скачать</a>";
-        await telegram.SendMessageAsync(message);
+        await telegram.SendMessageAsync(message, cancellationToken: stoppingToken);
     }
 
     private async Task<string?> CreateMonthlyBackupAsync(
