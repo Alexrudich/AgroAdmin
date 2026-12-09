@@ -2,7 +2,9 @@ param(
     [string]$Token = $env:SONAR_TOKEN,
     [string]$HostUrl = 'http://localhost:9000',
     [string]$ProjectKey = 'AgroAdmin',
-    [string]$Configuration = 'Debug'
+    [string]$Configuration = 'Debug',
+    [string[]]$ExtraProperties = @(),
+    [switch]$WaitForQualityGate
 )
 
 $ErrorActionPreference = 'Stop'
@@ -20,7 +22,25 @@ if (-not $Token) {
     throw 'No SonarQube token found. Run scripts/sonar-init.ps1 or set the SONAR_TOKEN environment variable.'
 }
 
-dotnet sonarscanner begin /k:"$ProjectKey" /n:"AgroAdmin" /s:"$root\SonarQube.Analysis.xml" /d:sonar.host.url="$HostUrl" /d:sonar.token="$Token"
+$beginArgs = @(
+    'begin',
+    "/k:$ProjectKey",
+    '/n:AgroAdmin',
+    "/s:$root\SonarQube.Analysis.xml",
+    "/d:sonar.host.url=$HostUrl",
+    "/d:sonar.token=$Token"
+)
+
+foreach ($property in $ExtraProperties) {
+    $beginArgs += "/d:$property"
+}
+
+if ($WaitForQualityGate) {
+    $beginArgs += '/d:sonar.qualitygate.wait=true'
+    $beginArgs += '/d:sonar.qualitygate.timeout=300'
+}
+
+& dotnet sonarscanner @beginArgs
 if ($LASTEXITCODE -ne 0) { throw 'sonarscanner begin failed' }
 
 dotnet build AgroAdmin.slnx -c $Configuration --no-incremental

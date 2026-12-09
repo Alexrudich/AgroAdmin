@@ -1,7 +1,11 @@
 # Локальный SonarQube
 
-SonarQube Community запускается отдельно от основного `docker-compose.yml` через
-`docker-compose.sonarqube.yml` (SonarQube + PostgreSQL).
+SonarQube запускается отдельно от основного `docker-compose.yml` через
+`docker-compose.sonarqube.yml` (SonarQube + PostgreSQL). Используется образ
+`mc1arke/sonarqube-with-community-branch-plugin` — Community с open-source
+плагином, который добавляет анализ веток и pull request'ов. Версия SonarQube
+закреплена на `26.11`, потому что версия плагина должна совпадать с версией
+сервера.
 
 ## Требования
 
@@ -53,6 +57,46 @@ dotnet tool install --global dotnet-sonarscanner
 .\scripts\sonar-up.ps1 -Scan
 ```
 
+## Проверка PR в GitHub
+
+Workflow `.github/workflows/sonar.yml` умеет:
+
+- **Run workflow** (`workflow_dispatch`) — вручную запустить анализ выбранной
+  ветки;
+- **push в `develop`** — обновить базовую ветку, относительно которой считается
+  новый код;
+- **pull_request** — проанализировать PR, дождаться Quality Gate и упасть, если
+  гейт красный.
+
+Проверка идёт на **self-hosted runner** (Windows), потому что локальный
+SonarQube доступен только на этой машине.
+
+### Установка runner
+
+1. GitHub → **Settings → Actions → Runners → New self-hosted runner** →
+   Windows x64.
+2. Скачать и распаковать runner, например в `%USERPROFILE%\actions-runner`.
+3. В папке runner выполнить:
+
+```powershell
+.\config.cmd --url https://github.com/Alexrudich/AgroAdmin --token <REGISTRATION_TOKEN>
+.\run.cmd
+```
+
+Запускайте runner под своим пользователем (не как службу `SYSTEM`): иначе
+`scripts/sonar-up.ps1` не сможет управлять Docker Desktop.
+
+4. Токен сканера берётся из секрета `SONAR_TOKEN` или из локального файла
+   `%USERPROFILE%\.sonar\agroadmin-token`.
+
+### Защита ветки
+
+GitHub → **Settings → Branches → develop → Require status checks to pass** →
+выбрать проверку `SonarQube`. После этого PR не смёржится с красным Quality Gate.
+
+> Workflow намеренно не запускается для PR из форков: self-hosted runner
+> выполняет код из репозитория, и нельзя пускать на него чужой код.
+
 ## Остановка
 
 ```powershell
@@ -74,6 +118,7 @@ docker compose -f docker-compose.sonarqube.yml down -v
 | `scripts/sonar-up.ps1` | Запуск сервера |
 | `scripts/sonar-init.ps1` | Генерация токена сканера |
 | `scripts/sonar-scan.ps1` | Запуск анализа |
+| `.github/workflows/sonar.yml` | Ручная кнопка и проверка PR в GitHub |
 
 ## Замечания
 
@@ -91,3 +136,7 @@ docker compose -f docker-compose.sonarqube.yml down -v
   `SonarQube.Analysis.xml`.
 - Исключены из анализа: `bin`, `obj`, `node_modules`, `wwwroot/lib`, миграции и
   сгенерированный код.
+- Community Build сам по себе не поддерживает PR-анализ. В проекте используется
+  open-source плагин `mc1arke/sonarqube-community-branch-plugin`; он не
+  поддерживается SonarSource и привязан к версии сервера. При обновлении
+  SonarQube обновляйте образ и версию плагина вместе.

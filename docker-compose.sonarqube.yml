@@ -1,6 +1,9 @@
 services:
   sonarqube:
-    image: sonarqube:community
+    # Pinned because the community branch plugin version must match SonarQube.
+    # The image bundles mc1arke/sonarqube-community-branch-plugin, which adds
+    # branch and pull-request analysis to SonarQube Community.
+    image: mc1arke/sonarqube-with-community-branch-plugin:26.11.0.134175-community
     container_name: agro_sonarqube
     depends_on:
       sonar-db:
